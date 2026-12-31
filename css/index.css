@@ -79,7 +79,7 @@ div {
 
 body {
     font-family: "Noto Sans", sans-serif;
-    color: #141414;
+    color: #444;
 }
 
 img {
@@ -110,7 +110,8 @@ section {
 
 .section-ttl-sub {
     font-size: 1.2em;
-    margin-bottom: 18px;
+    margin-bottom: 25px;
+    line-height: 1.8;
 }
 
 .section-ttl-sub span {
@@ -162,7 +163,7 @@ section {
     }
 
     .section-ttl-sub {
-        margin-bottom: 25px;
+        margin-bottom: 40px;
         font-size: 28px;
     }
 
@@ -998,16 +999,18 @@ a.contact-btn:first-child {
 /* =============================================
  footer
 ============================================= */
-.footer-link-wrapper{
+.footer-link-wrapper {
     font-size: 13px;
     padding-left: 1rem;
     margin-top: 3rem;
 }
-.footer-link{
+
+.footer-link {
     display: inline-block;
     margin-right: 2rem;
     margin-bottom: 1rem;
 }
+
 small {
     color: #6b6b6b;
     font-size: 12px;
@@ -1022,4 +1025,496 @@ small {
         font-size: 14px;
         padding: 40px 0;
     }
+}
+
+
+
+/* =============================================
+   Message
+============================================= */
+
+.section-message {
+    position: relative;
+    overflow: hidden;
+    padding: 130px 0 60px;
+    background: #fdfdfc;
+}
+
+/* 背景の曲線 */
+.section-message::before,
+.section-message::after {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border: 1px solid rgba(110, 160, 155, 0.25);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.section-message::before {
+    top: -275px;
+    right: -230px;
+}
+
+.section-message::after {
+    bottom: -290px;
+    left: -230px;
+}
+
+/* 全体レイアウト */
+.message-wrapper {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 90px;
+    margin: 0 auto;
+}
+
+/* 画像共通 */
+.message-img {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.message-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 左画像 */
+.message-img-left {
+    width: 160px;
+    height: 218px;
+}
+
+/* 右画像 */
+.message-img-right {
+    width: 205px;
+    height: 286px;
+    margin-top: 300px;
+}
+
+/* テキスト */
+.message-inner {
+    position: relative;
+    z-index: 2;
+    padding-top: 28px;
+    color: #444;
+}
+
+.message-txt-last {
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+/* ボタン */
+.message-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #fff;
+    color: #579c98;
+    font-size: 14px;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+    font-weight: 500;
+    border-radius: 5px;
+}
+
+.message-btn:hover {
+    background: #579c98;
+    color: #fff;
+}
+
+
+/* =============================================
+   Message - Tablet
+============================================= */
+
+@media screen and (max-width: 900px) {
+
+    .message-wrapper {
+        gap: 25px;
+    }
+
+    .message-img-left {
+        width: 110px;
+        height: 150px;
+    }
+
+    .message-img-right {
+        width: 110px;
+        height: 160px;
+        margin-top: 180px;
+    }
+
+    .message-inner {
+        width: 430px;
+    }
+
+}
+
+
+/* =============================================
+   Message - Smartphone
+============================================= */
+
+@media screen and (max-width: 600px) {
+
+    .message-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0;
+    }
+
+    /* テキスト */
+    .message-inner {
+        order: 1;
+        width: 100%;
+        padding-top: 0;
+        margin-bottom: 35px;
+    }
+
+    .message-txt-last {
+        margin-top: 25px;
+    }
+
+    /* 画像 */
+    .message-img-left,
+    .message-img-right {
+        order: 2;
+        width: calc(50% - 10px);
+        height: 190px;
+        margin: 0 5px;
+    }
+
+    .message-img-right {
+        margin-top: 25px;
+    }
+
+    /* 背景装飾 */
+    .section-message::before,
+    .section-message::after {
+        width: 280px;
+        height: 280px;
+    }
+
+    .section-message::before {
+        top: -170px;
+        right: -180px;
+    }
+
+    .section-message::after {
+        bottom: -180px;
+        left: -180px;
+    }
+
+}
+
+
+
+/* =============================================
+   Features
+============================================= */
+
+.section-features {
+    padding: 0 0 60px;
+    background: #fdfdfc;
+}
+
+/* タイトル */
+.section-features .section-ttl {
+    padding: 60px 0;
+    margin: 0;
+    text-align: center;
+}
+
+/* アコーディオン全体 */
+.features-wrapper {
+    width: 100%;
+}
+
+.features-accordion {
+    display: flex;
+    width: 100%;
+    height: 610px;
+    overflow: hidden;
+}
+
+/* 各項目 */
+.features-item {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    transition: flex 0.6s ease;
+}
+
+/* 開いた項目 */
+.features-item.is-open {
+    flex: 5;
+}
+
+/* 閉じた項目 */
+.features-item:not(.is-open) {
+    flex: 0.65;
+}
+
+/* 画像ボタン */
+.features-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: #333;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.features-trigger::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    transition: background 0.3s;
+}
+
+.features-trigger:hover::after {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.features-trigger img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.features-trigger:hover img {
+    transform: scale(1.04);
+}
+
+.features-trigger span {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.8;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* 開いた項目の画像ボタンを非表示 */
+.features-item.is-open .features-trigger {
+    display: none;
+}
+
+/* 詳細エリア */
+.features-detail {
+    display: none;
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.features-item.is-open .features-detail {
+    display: block;
+}
+
+/* 詳細コンテンツ */
+.features-detail-inner {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 65px 65px 55px;
+    box-sizing: border-box;
+}
+
+.features-detail-inner h3 {
+    margin: 0 0 55px;
+    color: #333;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* 詳細画像 */
+.features-detail-img {
+    width: 100%;
+    margin: 0 0 55px;
+    text-align: center;
+}
+
+.features-detail-img img {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+/* 詳細テキスト */
+.features-detail-txt {
+    color: #333;
+    font-size: 15px;
+    line-height: 2.2;
+}
+
+.features-detail-txt p {
+    margin: 0 0 12px;
+}
+
+/* 閉じるボタン */
+.features-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 5;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #555;
+    font-size: 30px;
+    font-weight: 300;
+    cursor: pointer;
+}
+
+
+/* =============================================
+   Features - Tablet
+============================================= */
+
+@media screen and (max-width: 900px) {
+
+    .features-accordion {
+        height: 520px;
+    }
+
+    .features-trigger span {
+        font-size: 14px;
+    }
+
+    .features-detail-inner {
+        padding: 65px 35px 40px;
+    }
+
+    .features-detail-inner h3 {
+        font-size: 19px;
+        margin-bottom: 35px;
+    }
+
+    .features-detail-img {
+        margin-bottom: 35px;
+    }
+
+}
+
+
+/* =============================================
+   Features - Smartphone
+============================================= */
+
+@media screen and (max-width: 600px) {
+
+    .section-features {
+        padding-bottom: 40px;
+    }
+
+    .section-features .section-ttl {
+        padding: 45px 0;
+    }
+
+    /* 縦並び */
+    .features-accordion {
+        display: block;
+        height: auto;
+        overflow: visible;
+    }
+
+    .features-item,
+    .features-item.is-open,
+    .features-item:not(.is-open) {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 120px;
+        flex: none;
+        overflow: hidden;
+        transition: none;
+    }
+
+    /* 画像ボタン */
+    .features-trigger {
+        height: 120px;
+    }
+
+    .features-trigger span {
+        font-size: 16px;
+    }
+
+    /* 開いた項目 */
+    .features-item.is-open .features-trigger {
+        display: flex;
+    }
+
+    /* 詳細エリアを画像の下に展開 */
+    .features-detail {
+        position: relative;
+        inset: auto;
+        display: none;
+        overflow: visible;
+    }
+
+    .features-item.is-open .features-detail {
+        display: block;
+    }
+
+    .features-detail-inner {
+        padding: 55px 22px 35px;
+    }
+
+    .features-detail-inner h3 {
+        margin-bottom: 30px;
+        font-size: 17px;
+        text-align: left;
+    }
+
+    .features-detail-img {
+        margin-bottom: 30px;
+    }
+
+    .features-detail-img img {
+        max-height: none;
+    }
+
+    .features-detail-txt {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .features-close {
+        top: 10px;
+        right: 15px;
+    }
+
 }
